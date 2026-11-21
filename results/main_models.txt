@@ -1,0 +1,24 @@
+
+=== Model 1, no province FE ===
+ratio ~ danesh_students_growth + year_trend
+N=153, clusters=23, R2=0.033
+  danesh_students_growth: coef=-0.0063  se=0.3861  p=0.9870
+  year_trend: coef=-0.6277  se=0.2838  p=0.0270
+
+=== Model 1, province FE ===
+ratio ~ danesh_students_growth + year_trend + C(province)
+N=153, clusters=23, R2=0.437
+  danesh_students_growth: coef=-0.6831  se=0.6191  p=0.2698
+  year_trend: coef=-0.7296  se=0.3445  p=0.0342
+
+=== Model 2, no province FE ===
+highschool_growth ~ primary_growth_lag1 + year_trend
+N=91, clusters=23, R2=0.199
+  primary_growth_lag1: coef=1.7225  se=0.6146  p=0.0051
+  year_trend: coef=-0.0413  se=0.0089  p=0.0000
+
+=== Model 2, province FE ===
+highschool_growth ~ primary_growth_lag1 + year_trend + C(province)
+N=91, clusters=23, R2=0.291
+  primary_growth_lag1: coef=2.4082  se=0.9172  p=0.0086
+  year_trend: coef=-0.0502  se=0.0133  p=0.0002

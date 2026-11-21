@@ -1,0 +1,756 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage[round,authoryear]{natbib}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{upquote}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\onehalfspacing
+\setlength{\parskip}{0.3em}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,frame=single,
+        breaklines=true,keepspaces=true}
+
+\newcommand{\sym}[1]{\ensuremath{^{#1}}}
+
+\title{\textbf{From Primary School to High School:\\
+The Literacy Corps and Provincial Investment in Education in Iran, 1968--1976}}
+\author{Shayan Pourmasoomi\thanks{M.Sc.\ student in Economics, Graduate School of Management
+and Economics, Sharif University of Technology. This paper began as my term paper
+for the Social Economics course taught by Dr.\ Keshavarz in Spring 2026. Data and
+code: \url{https://github.com/Shayanpourmasoomi/literacy-corps-iran}. All errors are mine.}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent In the 1960s Iran sent young conscripts with a high school diploma into
+villages to teach, instead of making them do ordinary military service. This
+Literacy Corps (\textit{Sepah-e Danesh}) opened primary schools in thousands of
+villages that had never had one. I ask two questions about what such a fast
+expansion did to the rest of the school system. First, did provinces where the
+Corps grew faster end up with fewer teachers per student? Second, did high
+schools keep up with the larger primary cohorts, or did they turn into a
+bottleneck? I build a panel of 23 provinces from the national education yearbooks
+for the school years 1968/69 to 1975/76. I find no relationship between how fast
+Corps enrollment grew and the teacher--student ratio in Corps schools. The ratio
+did fall, but it fell everywhere at about the same pace. On the second question
+the data point away from a bottleneck: provinces whose primary enrollment grew
+faster in one year saw faster high school growth the next year (coefficients of
+1.7 to 2.4, $p<0.01$). I read this as provinces putting money into both levels at
+the same time rather than as a causal effect of one level on the other.
+
+\medskip
+\noindent\textbf{Keywords:} Literacy Corps; economics of education; quantity and
+quality of schooling; provincial panel; Iran
+\end{abstract}
+
+\newpage
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+\subsection{The problem and why it matters}
+
+Alongside land reform, the White Revolution of Mohammad Reza Shah Pahlavi included
+a second program aimed at rural Iran: the Literacy Corps, or \textit{Sepah-e
+Danesh}. Young men who would otherwise have served as regular conscripts received
+a short training course and were then posted to villages that had no primary
+school. The program started in 1963 (1342 in the Iranian calendar), and within a
+decade it had connected thousands of villages to the formal school system for the
+first time. These teachers were not graduates of teacher-training colleges like the
+regular teachers of the Ministry of Education. They were soldiers with an
+accelerated course behind them. The logic of the program was to put speed and
+geographic coverage ahead of professional teacher training. That choice raises two
+plain economic questions. Did faster access to schooling come at the cost of
+lower quality? And did the children who reached primary school because of the
+program have a real chance to continue on to high school?
+
+The Literacy Corps was one of several paramilitary development bodies of the 1960s
+that turned military service into a way of delivering rural policy quickly. Going
+this way, instead of gradually hiring college-trained teachers, can be read as a
+deliberate policy response to a real constraint. The country's teacher-training
+colleges could not possibly train enough teachers to cover thousands of villages at
+once. The government had to choose between ``slow expansion with guaranteed
+quality'' and ``fast expansion with uncertain quality'', and it chose the second.
+That choice is exactly the quantity--quality dilemma I try to measure in this
+paper.
+
+The question is not only historical. Any development program that pushes hard on
+quantity runs into the same dilemma, whether it is the Literacy Corps in 1960s
+Iran, the mass school construction program in Indonesia in the 1970s, or the
+community teachers of sub-Saharan Africa in the 2000s. In human capital theory, the
+economic value of a year of schooling depends on what is learned in that year,
+not just on sitting in a classroom. If rapid expansion lowers quality at the micro
+level, the true return to primary schooling is smaller than enrollment numbers
+suggest. And if the higher levels do not grow along with primary schooling, the
+investment in primary education cannot pay off fully. A village child who finally
+gets into primary school but finds no place in a high school has only made part
+of the climb up the educational ladder. This feeds directly into regional
+inequality and passes disadvantage on to the next generation. Put differently, a
+program meant to close the rural--urban gap in education might, if it fails on
+either of these two margins, only change the shape of the gap rather than close it.
+
+Using a provincial panel built from the national education yearbooks for
+1968/69 to 1975/76 (1347/48 to 1354/55), I look at both margins directly with
+panel econometrics. Most existing work on this period is narrative and
+qualitative. My approach is quantitative: I use the differences in how intensely
+and how quickly the Literacy Corps expanded across Iran's 23 provinces as the
+source of variation.
+
+\subsection{Research questions}
+
+The paper looks at two possible consequences of the rapid expansion of the
+Literacy Corps for provincial school capacity.
+
+\textbf{Question 1 (quantity versus quality).} Did provinces where the Literacy
+Corps expanded faster also have a lower teacher--student ratio, that is, a sign of
+a possible fall in teaching quality?
+
+\textbf{Question 2 (capacity bottleneck).} Was growth in a province's primary
+enrollment followed, a year later, by matching growth in its high school
+enrollment, or did children who finished primary school run into a shortage of
+secondary places?
+
+Each question has two competing hypotheses. Following the quantity--quality model
+of \citet{becker1973}, one would expect fast expansion to go together with a lower
+teacher--student ratio, because limited educational resources (budget, trained
+staff, administrative time) have to be split between two competing aims: wider
+coverage and better teaching for each student. The null hypothesis is that the
+ratio did not depend on how fast each province expanded and was set by national
+policy, for example by the yearly national intake of Corps members. For the second
+question, the bottleneck view predicts that primary enrollment grew faster than
+secondary capacity, because planning and building a high school took longer and
+cost more than opening a cheap village school staffed by the Corps. The
+alternative is that provinces that received more educational investment in a given
+period grew at both levels at once.
+
+\subsection{Outline}
+
+Section~\ref{sec:lit} reviews the related theoretical and empirical literature.
+Section~\ref{sec:data} describes the data, the sources and how I cleaned them.
+Section~\ref{sec:model} sets out the econometric models. Section~\ref{sec:results}
+presents the results, and Section~\ref{sec:concl} concludes with the limitations
+and some policy implications.
+
+%======================================================================
+\section{Literature}\label{sec:lit}
+%======================================================================
+
+The work related to this paper falls into four strands: the institutional
+background of the Literacy Corps and the reforms of the 1960s in Iran; empirical
+evidence on rapid expansions of school supply in developing countries; the
+quantity--quality model, which frames my first question; and a smaller literature
+on the continuity between levels of schooling, which relates to my second
+question.
+
+\subsection{The reforms of the 1960s and their education arm}
+
+Iran's land reform, carried out under the White Revolution from 1962 (1340 in the Iranian calendar), broke
+up the traditional landlord--peasant system and distributed land to about 1.8
+million farming households. \citet{hooglund1982} shows that its effect on rural
+welfare was limited and uneven, because the plots were small and the supporting
+infrastructure was weak. For the comparable case of India, \citet{besley2000} find
+that land reform reduced rural poverty by raising the bargaining power and wages of
+agricultural workers, and \citet{banerjee2005} show that historical land tenure
+systems left a long-lasting mark on human development across Indian districts. In
+their broader study of public policy in developing countries, \citet{dreze1989}
+argue that higher household income is not enough to build human capital unless it
+comes with real access to schools and health services. This point connects directly
+to my topic: land without a school does not do the full job for the next
+generation.
+
+The Literacy Corps was the education arm that complemented land reform in exactly
+this sense. It brought schools to the villages that land reform had brought land
+to. Yet unlike land reform, which is well documented in the historical and economic
+literature, the program has received little independent quantitative attention.
+The provincial data that exist on it sit mostly in the statistical yearbooks of the
+Ministry of Education and have rarely been used as a separate variable in panel
+econometric work. By building a provincial panel from these yearbooks, this paper
+tries to fill part of that gap.
+
+\subsection{Rapid expansion of school supply: international evidence}
+
+The closest international counterpart to the Literacy Corps, in terms of policy
+design, is Indonesia's \textit{Sekolah Dasar INPRES} program, which built more than
+61,000 primary schools across the country between 1973 and 1978. Using differences
+in program intensity across regions and differences in the exposure of birth
+cohorts, \citet{duflo2001} shows that each primary school built per 1,000 children
+led to 0.12 to 0.19 more years of education and to wages that were 1.5 to 2.7
+percent higher in adulthood. Rapid expansion of supply, even when done in a hurry,
+can therefore have real economic returns. Duflo's design, comparing regions that
+received the same program at different intensities, is also the template for the
+approach I take here. Since I do not have cohort data by age, I rely on year-to-year
+changes within provinces instead of comparing generations.
+
+One point the literature on rapid supply expansion rarely tackles head on is what
+happens at the next level of schooling. Programs that only build primary capacity
+can create a bottleneck one level up without meaning to. A wave of primary
+graduates that does not find matching capacity at the secondary level either drops
+out or ends up competing hard for a limited number of places. In the education
+policy literature on developing countries this worry is usually raised as a
+qualitative concern rather than tested directly with regional panel data. My second
+question addresses that gap: is such a bottleneck visible in Iran in the late 1960s
+and early 1970s?
+
+\subsection{The quantity--quality model}
+
+The framework for my first question comes from the quantity--quality model of
+\citet{becker1973}. The model was written to explain the inverse relation between
+the number of children in a family and the investment in each child's education.
+Higher quantity raises the marginal cost of quality and so limits the resources
+left for it, because quantity and quality enter the household budget
+constraint together. I carry this logic, with an obvious extension, to the
+supply side and to the level of an institution. Instead of a household choosing
+between the number of children and how well to raise them, a government program
+with limited resources chooses between the speed of expanding coverage (the number
+of students reached) and the quality of teaching (the teacher--student ratio). This
+extension gives a testable prediction: provinces where the Literacy Corps expanded
+faster should have had lower teacher--student ratios, unless the program was
+designed to adjust Corps intake to enrollment growth in each region, in which case
+the null hypothesis would hold.
+
+\subsection{Summary and contribution}
+
+The link between Iran's reforms of the 1960s and educational outcomes has mostly
+been treated in historical narratives or qualitative analysis. The international
+literature on rapid supply expansion \citep{duflo2001} and the quantity--quality
+model \citep{becker1973} offer clear tools for my questions, but they have not been
+applied to the Iranian case. By building a provincial panel from the administrative
+records of the Literacy Corps, this paper applies these strands of the literature to
+Iran for the first time, as far as I know, and tries to connect Iranian economic
+history with the international economics of education.
+
+%======================================================================
+\section{Data}\label{sec:data}
+%======================================================================
+
+\subsection{Source}
+
+The data come from a set of tables in the national education yearbook, published
+by the Statistical Centre of Iran and the Ministry of Education. The tables were
+available as HTML files encoded in Windows-1256. Each table reports one education
+variable by ``administrative division'' and school year. The divisions are the
+provinces before later administrative changes: Iran had 23 provinces in this
+period, against 31 today. Out of more than sixty tables, covering everything from
+kindergarten to higher education, I kept the nine that report data both by
+province and for several years: the number of regular primary schools and their
+students; the number of Literacy Corps primary schools and their students; the
+total of the two and its students; the number of Corps members sent to villages;
+and the number of public high schools and their students. Other tables, such as
+national literacy rates or education spending, were reported only for the whole
+country or split by urban and rural areas, so they had no provincial dimension.
+
+\subsection{Cleaning and building the panel}
+
+Getting the data out of these files took a fair amount of cleaning, which I did in
+three steps. First, province names in the original tables ended in a row of dots
+(for example ``Markazi.......''), which had to be removed. Second, year labels
+followed different conventions in different tables. One table writes ``47--48''
+(the school year that starts in autumn 1347 and ends in 1348) and another writes
+``1347--48'' for the same year; I mapped both to a single format. Third, some
+province names were spelled with different spacing across tables (``Sistan va
+Baluchestan'' against ``Sistan vaBaluchestan'') or under different titles
+(``Semnan'' against ``Semnan Governorate-General''), and I had to harmonize them so
+the tables would merge correctly.
+
+Two substantive problems also came up during this process. The first is a real
+anomaly. In the table of regular primary students, the value for Gilan in 1968/69
+(1,544 thousand) does not fit the neighboring years (about 165 to 211 thousand).
+It is most likely a typo in the original document, perhaps an extra digit at the
+start of the number. This variable is not used directly in the final models, so
+the anomaly has no effect on the main results, but I report it as an example of
+why historical data need checking by hand.
+
+The second problem was more important: the tables use different units. The
+``number'' tables (schools, teachers) are raw counts, while the ``students'' tables
+are in thousands, as the titles of some of them say explicitly. Ignoring this would
+make derived ratios such as the teacher--student ratio off by a factor of a
+thousand. That is exactly what happened in my first round of calculations. I caught
+the mistake before the final results by checking the computed ratios against a
+sensible and well-known range for teacher--student ratios, and fixed it.
+
+After these steps, the final panel covers 23 provinces and eight school years, from
+1968/69 to 1975/76.
+
+\subsection{Derived variables}
+
+From the nine raw variables I build three analysis variables. The teacher--student
+ratio in the Literacy Corps channel is the number of Corps members sent out divided
+by the number of students in Corps primary schools. Since the student counts are in
+thousands, this directly gives teachers per 1,000 students. The annual growth rate
+of each of the three enrollment variables (Corps students, total primary students
+and high school students) is the year-on-year percentage change within each
+province. For the second model I use primary enrollment growth with a one-year lag,
+so that I can look at the dynamic relation between the two levels.
+
+\subsection{Descriptive statistics}
+
+Table~\ref{tab:desc} reports descriptive statistics for the main variables in the
+panel.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Descriptive statistics, province-year panel (23 provinces, 1968/69--1975/76)}
+\label{tab:desc}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Variable & Obs. & Mean & SD & Min & Max \\
+\midrule
+Regular primary schools (count) & 183 & 841.0 & 783.4 & 114 & 4{,}270 \\
+Regular primary students (thousands) & 183 & 143.7 & 207.3 & 8 & 1{,}544\tnote{a} \\
+All primary schools, regular + Corps (count) & 183 & 1{,}196.1 & 966.9 & 202 & 4{,}310 \\
+All primary students, regular + Corps (thousands) & 183 & 156.3 & 191.6 & 10 & 1{,}017 \\
+Literacy Corps primary schools (count) & 183 & 516.1 & 434.9 & 0 & 2{,}057 \\
+Literacy Corps primary students (thousands) & 183 & 20.1 & 17.2 & 0 & 78 \\
+Literacy Corps teachers sent (count) & 183 & 746.9 & 643.7 & 0 & 2{,}736 \\
+Public high schools (count) & 160 & 93.0 & 143.4 & 4 & 833 \\
+Public high school students (thousands) & 160 & 37.1 & 63.1 & 1 & 401 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} Unit of observation is a province and school year. Source:
+national education yearbooks. Zanjan is missing in 1968/69, and the high school
+tables have no entry for some province-years, hence 183 and 160 observations.
+\item[a] This value is the Gilan anomaly for 1968/69 described in Section 3.2. The
+variable is not used directly in the models.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+At the national level, the Literacy Corps share of all primary schools rose from
+32.6 percent in 1968/69 to 66.9 percent in 1975/76, and the number of Corps members
+sent out rose from 8,873 to 22,287, more than two and a half times in eight years
+(Figure~\ref{fig:share}). The expansion was far from even across the country. The
+largest increases in the Corps share of schools were in East Azerbaijan (59.7
+percentage points), Gilan (59.4), Kurdistan (54.5) and Bushehr (52.0). The smallest
+were in Ilam (2.8), Kohgiluyeh and Boyer-Ahmad (5.9) and Fars (9.1). East
+Azerbaijan, for example, grew more than twenty times as much as Ilam. This wide
+variation across provinces is exactly what both models need for identification.
+Without it, no regression could say anything about the link between the speed of
+expansion and its consequences.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/fig1_danesh_share_trend.pdf}
+\caption{Literacy Corps schools as a share of all primary schools in Iran,
+1968/69 to 1975/76. Tick labels give the start year of each school year in the
+Iranian and Gregorian calendars.}
+\label{fig:share}
+\end{figure}
+
+%======================================================================
+\section{Econometric models}\label{sec:model}
+%======================================================================
+
+\subsection{Model 1: quantity versus quality}
+
+To test the link between the speed of Literacy Corps expansion and the
+teacher--student ratio, I estimate
+\begin{equation}
+\text{Ratio}_{rt} = \alpha_r + \beta_1\,\text{Growth}^{LC}_{rt} + \beta_2\,\text{Trend}_t + \varepsilon_{rt},
+\label{eq:m1}
+\end{equation}
+where $\text{Ratio}_{rt}$ is the number of Corps members per 1,000 students in Corps
+primary schools in province $r$ and year $t$, $\text{Growth}^{LC}_{rt}$ is the
+annual growth rate of Corps primary enrollment, $\text{Trend}_t$ is a linear year
+trend, and $\alpha_r$ is a province fixed effect.
+
+\subsection{Model 2: capacity bottleneck}
+
+To test the link between growth in primary enrollment and growth in high school
+capacity, I estimate
+\begin{equation}
+\text{Growth}^{HS}_{rt} = \alpha_r + \beta_1\,\text{Growth}^{Primary}_{r,t-1} + \beta_2\,\text{Trend}_t + \varepsilon_{rt},
+\label{eq:m2}
+\end{equation}
+where $\text{Growth}^{HS}_{rt}$ is the growth rate of high school enrollment and
+$\text{Growth}^{Primary}_{r,t-1}$ is the growth rate of primary enrollment in
+province $r$ in the previous year. The one-year lag rests on the assumption that
+decisions to invest in high school capacity respond to primary enrollment with a
+delay.
+
+\subsection{Specification choices}
+
+Two choices in the design of these models need a word of explanation. First, I
+estimate both models with and without province fixed effects. With only 23
+provinces and eight years, adding a separate dummy for every province and every
+year uses up a lot of degrees of freedom and can inflate the standard errors. For
+this reason the main specification uses a linear year trend instead of a full set
+of year dummies, and the version with province fixed effects is reported as a
+check. Second, using growth rates instead of raw levels in the second question
+already removes structural differences between provinces and puts the focus on
+year-to-year changes. This fits the dynamic nature of the question (does growth at
+one level go together with growth at the next?) better than comparing raw levels.
+
+\subsection{Inference}
+
+Both models are estimated by OLS, with standard errors clustered at the province
+level to allow for correlation of the errors within a province over time. With
+only 23 clusters, the reported p-values should be read with some caution. As
+\citet{cameron2015} show, with fewer than roughly forty clusters the wild cluster
+bootstrap gives a more reliable picture of statistical significance; I leave this
+as a robustness check for future work. Since the observations are also linked over
+time and across space, more recent tools, such as difference-in-differences with
+heterogeneous effects \citep{callaway2021} and corrections for spatial correlation
+\citep{conley1999}, could be used in later versions of this work if more precise
+geographic data become available.
+
+%======================================================================
+\section{Results}\label{sec:results}
+%======================================================================
+
+\subsection{Capacity bottleneck: the main result}
+
+Table~\ref{tab:m2} reports the results of Model 2. The coefficient on last year's
+primary enrollment growth is positive and significant at the 1 percent level, both
+without and with province fixed effects.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Model 2: high school enrollment growth}
+\label{tab:m2}
+\small
+\begin{tabular}{lcc}
+\toprule
+ & (1) & (2) \\
+ & No province FE & Province FE \\
+\midrule
+Primary enrollment growth, $t-1$ & 1.7225\sym{***} & 2.4082\sym{***} \\
+ & (0.6146) & (0.9172) \\
+Linear year trend & $-$0.0413\sym{***} & $-$0.0502\sym{***} \\
+ & (0.0089) & (0.0133) \\
+\midrule
+Province fixed effects & No & Yes \\
+Observations & 91 & 91 \\
+Clusters (provinces) & 23 & 23 \\
+$R^2$ & 0.199 & 0.291 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} OLS estimates of equation~(\ref{eq:m2}). The dependent variable
+is the year-on-year growth rate of public high school enrollment in province $r$
+and year $t$; growth rates are fractions (0.10 = 10\%). The trend equals zero in
+1968/69. Standard errors clustered by province in parentheses.
+\sym{***}~$p<0.01$, \sym{**}~$p<0.05$, \sym{*}~$p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+A coefficient of 1.7 to 2.4 means that one percentage point of extra primary
+enrollment growth in a province in a given year went together with 1.7 to 2.4
+percentage points of extra high school enrollment growth in the same province the
+following year. Far from showing secondary capacity lagging behind primary growth,
+this points to an amplified response. The result holds in both specifications, and
+it gets stronger, from 1.7 to 2.4, once fixed differences between provinces are
+controlled for. That adds to its credibility: the relation between the two growth
+rates does not come from fixed differences across provinces but from year-to-year
+movements within them. The coefficient on the linear trend is negative and
+significant, so high school enrollment growth slowed over the eight years in
+general, which is consistent with a system gradually approaching its first
+saturation point at this level (Figure~\ref{fig:m2}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/fig4_model2_scatter.pdf}
+\caption{Primary enrollment growth in the previous year and high school enrollment
+growth in the current year, province-years (N = 91).}
+\label{fig:m2}
+\end{figure}
+
+\paragraph{Robustness.} To see how sensitive this result is to outliers, I
+re-estimate Model 2 in two other ways: once with both growth rates winsorized at
+the 5th and 95th percentiles, and once without Markazi (which at the time also
+included Tehran) and Gilan. Table~\ref{tab:rob} shows the results.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Robustness of Model 2}
+\label{tab:rob}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Specification & Coefficient & SE & p-value & N \\
+\midrule
+Baseline (Table~\ref{tab:m2}, column 1) & 1.7225 & 0.6146 & 0.005 & 91 \\
+Growth rates winsorized at 5th/95th percentiles & 1.4886 & 0.3238 & $<$0.001 & 91 \\
+Excluding Markazi and Gilan & 1.7595 & 0.6445 & 0.006 & 83 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} Coefficient on lagged primary enrollment growth. All rows
+include a linear year trend and no province fixed effects. OLS with standard errors
+clustered by province (23 clusters in rows 1--2, 21 in row 3).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The coefficient stays positive and significant in all three specifications.
+Dropping two large, populous provinces or limiting extreme values does not change
+its sign or its significance, which makes me more confident in the main result of
+this section.
+
+Still, the coefficient should be read as a statistical co-movement, not as a direct
+causal relation. Primary school in Iran at the time lasted five to six years, so
+children who entered primary school in year $t-1$ could not have reached high
+school by year $t$. The relation I observe therefore most likely reflects a common
+pattern of provincial investment: provinces that received more budget or priority
+for education in a given year grew at both levels at the same time. It is not a
+direct response of secondary capacity to a wave of primary graduates. This caveat
+does not change the practical conclusion. Over the period I study there is no sign
+that high school capacity systematically fell behind primary growth, whether the
+exact mechanism was simultaneous investment or a delayed response.
+
+\subsection{Quantity versus quality: a hypothesis not supported}
+
+Table~\ref{tab:m1} reports the results of Model 1. The relation between the growth
+of Corps enrollment and the teacher--student ratio is not significant in either
+specification.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Model 1: teacher--student ratio in Literacy Corps schools}
+\label{tab:m1}
+\small
+\begin{tabular}{lcc}
+\toprule
+ & (1) & (2) \\
+ & No province FE & Province FE \\
+\midrule
+Growth of Corps enrollment & $-$0.0063 & $-$0.6831 \\
+ & (0.3861) & (0.6191) \\
+Linear year trend & $-$0.6277\sym{**} & $-$0.7296\sym{**} \\
+ & (0.2838) & (0.3445) \\
+\midrule
+Province fixed effects & No & Yes \\
+Observations & 153 & 153 \\
+Clusters (provinces) & 23 & 23 \\
+$R^2$ & 0.033 & 0.437 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} OLS estimates of equation~(\ref{eq:m1}). The dependent variable
+is Literacy Corps teachers per 1,000 students in Corps primary schools (sample mean
+38.7). Growth is the year-on-year growth rate of Corps enrollment as a fraction.
+Province-years with zero Corps students are dropped. Standard errors clustered by
+province in parentheses. \sym{***}~$p<0.01$, \sym{**}~$p<0.05$, \sym{*}~$p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The average teacher--student ratio in the Corps channel was 38.7 teachers per 1,000
+students, or roughly one teacher for every 26 students. This looks consistent with
+the standards of the time and suggests that, at least on this measure, the Corps
+channel was not operating outside a reasonable range (Figure~\ref{fig:ratio}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/fig2_ratio_trend.pdf}
+\caption{Average teacher--student ratio in Literacy Corps schools across provinces
+by year. The gray band shows one standard deviation around the mean.}
+\label{fig:ratio}
+\end{figure}
+
+What does stand out is the negative and significant coefficient on the time trend.
+Regardless of how fast each province grew, the ratio declined slowly across the
+whole country over these eight years, by about 0.6 to 0.7 teachers per 1,000
+students a year, or roughly four to five fewer teachers per 1,000 students between
+1968/69 and 1975/76. But since this decline is unrelated to how fast the Corps
+expanded in each province, it cannot be taken as evidence of a quantity--quality
+trade-off within provinces. It looks more like a uniform national trend, perhaps
+driven by national recruitment policy or by the overall budget, than a pattern
+concentrated in the fastest-growing provinces. The distinction matters. The absence
+of a provincial relation does not mean that the quality of Corps teaching stayed
+the same. It means that wherever quality did fall, it was not the result of local
+choices tied to the speed of expansion (Figure~\ref{fig:m1}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/fig3_model1_scatter.pdf}
+\caption{Growth of Literacy Corps enrollment and the teacher--student ratio,
+province-years (N = 153). One observation, Khuzestan in 1970/71 (1349/50) with
+enrollment growth of 1,100 percent, lies beyond the horizontal axis. It is included
+in the fitted line and in Table~\ref{tab:m1}.}
+\label{fig:m1}
+\end{figure}
+
+\subsection{Discussion}
+
+The result on the capacity bottleneck runs against the qualitative concerns common
+in the education policy literature on developing countries, but it is in line with
+\citet{duflo2001}, who finds positive effects of rapid school construction in
+Indonesia. In both cases, fast expansion of school supply did not block later
+expansion. The quantity--quality result also differs from what the household-level
+model of \citet{becker1973} predicts: it does not hold at the aggregated provincial
+level. One reading is that in a centrally run government program, unlike the
+scattered decisions of millions of households, the quantity--quality trade-off does
+not necessarily show up at the regional level, even if it exists at the national
+level, as the falling teacher--student ratio suggests.
+
+Looking at the provinces that led the expansion makes the picture clearer. East
+Azerbaijan and Gilan, the two provinces with the largest increase in the Corps
+share of schools, were also among those where high school enrollment kept growing
+rather than stalling. This pattern fits the ``co-movement of investment''
+interpretation better than a competitive relation between the two levels in which
+one expands at the expense of the other. In other words, over this period primary
+and high schools did not compete for a province's limited resources; they behaved
+more like complements.
+
+\subsection{Limitations}
+
+Three limitations should be kept in mind when reading these results. First, the
+sample is small (91 to 153 observations in 23 clusters), and the confidence
+intervals, especially in Model 2, are wide. Failing to reject the null in Model 1
+should be read as ``not enough evidence for an effect'' and not as ``evidence of no
+effect''. Second, both models measure correlations, not causal relations. Omitted
+variables such as a province's total education budget, its population structure or
+local political priorities could have affected both sides of each relation at
+once, and I have no instrument or source of exogenous variation to separate out
+this common factor, because such data were not available to me. Third, as noted in
+Section~5.1, the one-year lag cannot capture the actual transition of a cohort from
+primary to high school. A sharper test of this hypothesis would need cohort data by
+age, which the sources available to me did not contain. These limitations do not
+invalidate the findings, but they restrict them to the period and the level of
+provincial aggregation studied here.
+
+%======================================================================
+\section{Conclusion and policy implications}\label{sec:concl}
+%======================================================================
+
+By building a provincial panel from the administrative records of the Literacy
+Corps, this paper looked at two questions about how the program's rapid expansion
+affected school capacity in Iran's provinces. The main result, a positive and
+stable relation between primary enrollment growth and later high school growth,
+points to aligned educational investment at the provincial level rather than to a
+structural bottleneck that denied primary graduates the chance to continue. In
+addition, I find no significant relation between the speed of Corps expansion and
+the teacher--student ratio, at least at the aggregated provincial level, so the
+data do not show a systematic trade-off of quantity for quality. The gradual
+decline of this ratio over time was a nationwide phenomenon, not the product of
+the fastest-growing provinces.
+
+For policy, the results suggest that in this period, at least at the provincial
+level, investment in primary schooling did not come with neglect of the next level.
+This lesson still applies to programs today that try to expand access to schooling
+quickly in disadvantaged areas: paying attention to all levels at once is probably
+a precondition for turning basic access into a real chance to move up the
+educational ladder. This does not mean that the Literacy Corps was without faults.
+It only shows that two specific concerns, a fall in quality concentrated in the
+fastest-growing provinces and a bottleneck at the next level, cannot be traced in
+the available data, at least at the provincial level.
+
+I see three directions for further work. First, cohort data by age would allow a
+sharper test of the bottleneck hypothesis by following the actual move of a
+generation from primary to high school, instead of relying on a one-year lag that,
+as explained in Section~5.1, cannot capture this transition. Second, combining this
+education panel with provincial data on land reform, if the archives of the
+Ministry of Agriculture or the book by \citet{lambton1969} make this possible,
+would open the way back to the wider question of how land reform and human capital
+were linked; I could not find such data while collecting sources for this paper.
+Third, using the wild cluster bootstrap instead of conventional clustered standard
+errors would make the inference more reliable given the small number of clusters.
+
+Beyond these methodological points, the broader message for education policy
+today is fairly simple. A program that expands one level of schooling quickly is
+not doomed to sacrifice quality or to create a bottleneck at the next level. But
+this optimistic result should not be turned into a general rule. What happened in
+Iran in the late 1960s and early 1970s was probably the result of deliberate
+coordination between levels by the planners, not an automatic law of the economics
+of education. Carrying this result over to other settings would require the same
+kind of institutional coordination that existed in the case studied here.
+
+%======================================================================
+\appendix
+\section{Code}
+%======================================================================
+
+The analysis was done in Python with \texttt{pandas} and \texttt{statsmodels}. The
+main specification of Model 2 was estimated as follows:
+
+\begin{lstlisting}[language=Python]
+import statsmodels.formula.api as smf
+
+df['primary_growth_lag1'] = df.groupby('province')['primary_growth'].shift(1)
+df['year_trend'] = df['year'] - 1347
+
+model = smf.ols(
+    'highschool_growth ~ primary_growth_lag1 + year_trend + C(province)',
+    data=df
+).fit(cov_type='cluster', cov_kwds={'groups': df['province']})
+\end{lstlisting}
+
+\noindent The full code for cleaning the data, building the panel and estimating
+both models, together with the final dataset, is available at
+\url{https://github.com/Shayanpourmasoomi/literacy-corps-iran}.
+
+%======================================================================
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.2em}
+\small
+
+\bibitem[Banerjee and Iyer(2005)]{banerjee2005}
+Banerjee, A., and Iyer, L. (2005). History, institutions, and economic performance:
+The legacy of colonial land tenure systems in India. \textit{American Economic
+Review}, 95(4), 1190--1213.
+
+\bibitem[Becker and Lewis(1973)]{becker1973}
+Becker, G.~S., and Lewis, H.~G. (1973). On the interaction between the quantity and
+quality of children. \textit{Journal of Political Economy}, 81(2), S279--S288.
+
+\bibitem[Besley and Burgess(2000)]{besley2000}
+Besley, T., and Burgess, R. (2000). Land reform, poverty reduction, and growth:
+Evidence from India. \textit{Quarterly Journal of Economics}, 115(2), 389--430.
+
+\bibitem[Callaway and Sant'Anna(2021)]{callaway2021}
+Callaway, B., and Sant'Anna, P.~H.~C. (2021). Difference-in-differences with
+multiple time periods. \textit{Journal of Econometrics}, 225(2), 200--230.
+
+\bibitem[Cameron and Miller(2015)]{cameron2015}
+Cameron, A.~C., and Miller, D.~L. (2015). A practitioner's guide to cluster-robust
+inference. \textit{Journal of Human Resources}, 50(2), 317--372.
+
+\bibitem[Conley(1999)]{conley1999}
+Conley, T.~G. (1999). GMM estimation with cross sectional dependence.
+\textit{Journal of Econometrics}, 92(1), 1--45.
+
+\bibitem[Dr\`eze and Sen(1989)]{dreze1989}
+Dr\`eze, J., and Sen, A. (1989). \textit{Hunger and Public Action}. Oxford:
+Clarendon Press.
+
+\bibitem[Duflo(2001)]{duflo2001}
+Duflo, E. (2001). Schooling and labor market consequences of school construction in
+Indonesia: Evidence from an unusual policy experiment. \textit{American Economic
+Review}, 91(4), 795--813.
+
+\bibitem[Hooglund(1982)]{hooglund1982}
+Hooglund, E.~J. (1982). \textit{Land and Revolution in Iran, 1960--1980}. Austin:
+University of Texas Press.
+
+\bibitem[Lambton(1969)]{lambton1969}
+Lambton, A.~K.~S. (1969). \textit{The Persian Land Reform, 1962--1966}. Oxford:
+Clarendon Press.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,5 @@
+Robustness of Model 2 (high school enrollment growth)
+============================================================
+Baseline                       coef=1.7225  se=0.6146  p=0.0051  N=91
+Winsorized 5/95                coef=1.4886  se=0.3238  p=0.0000  N=91
+Excluding Markazi and Gilan    coef=1.7595  se=0.6445  p=0.0063  N=83
