@@ -1,4 +1,4 @@
-# From Primary School to High School: The Literacy Corps in Iran, 1968–1976
+# From Primary School to High School: The Literacy Corps in Iran, 1968–1975
 
 Data and code for my paper on the Literacy Corps (*Sepah-e Danesh*), the program
 that sent conscripts to teach in Iranian villages from 1963 onward. Using a panel
@@ -86,5 +86,5 @@ dropping Markazi (which then included Tehran) and Gilan.
 ## Citation
 
 Pourmasoomi, S. (2026). *From Primary School to High School: The Literacy Corps and
-Provincial Investment in Education in Iran, 1968–1976.* Working paper, Sharif
+Provincial Investment in Education in Iran, 1968–1975.* Working paper, Sharif
 University of Technology.
